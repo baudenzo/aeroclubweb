@@ -1,8 +1,8 @@
 <?php
-$host     = '10.0.50.10';
+$host     = '192.168.23.102';
 $dbname   = 'aeroclub';
-$user     = 'aeroclub_user';
-$password = 'Aeroclub!';
+$user     = 'enzob';
+$password = 'eleve';
 
 try {
     $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $user, $password);

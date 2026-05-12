@@ -19,7 +19,6 @@ $page_actuelle = basename($_SERVER['PHP_SELF'], '.php');
 <body>
 <div class="bg"><div class="stars"></div></div>
 <div id="app">
-
   <header class="site-header">
     <a class="logo" href="<?= $est_admin ? 'dashboard_admin.php' : 'dashboard_membre.php' ?>">
       <div class="logo-mark">
@@ -38,15 +37,14 @@ $page_actuelle = basename($_SERVER['PHP_SELF'], '.php');
       <a href="deconnexion.php" class="btn-ghost">Déconnexion</a>
     </div>
   </header>
-
   <nav class="site-nav">
     <?php if ($est_admin): ?>
-      <a class="nav-link <?= $page_actuelle === 'dashboard_admin' ? 'active' : '' ?>" href="dashboard_admin.php">Dashboard</a>
-      <a class="nav-link <?= $page_actuelle === 'membres'         ? 'active' : '' ?>" href="membres.php">Membres</a>
+      <a class="nav-link <?= $page_actuelle === 'dashboard_admin'  ? 'active' : '' ?>" href="dashboard_admin.php">Dashboard</a>
+      <a class="nav-link <?= $page_actuelle === 'membres'          ? 'active' : '' ?>" href="membres.php">Membres</a>
+      <a class="nav-link <?= $page_actuelle === 'gestion_comptes'  ? 'active' : '' ?>" href="gestion_comptes.php">Sécurité comptes</a>
     <?php else: ?>
       <a class="nav-link <?= $page_actuelle === 'dashboard_membre' ? 'active' : '' ?>" href="dashboard_membre.php">Mon compte</a>
       <a class="nav-link <?= $page_actuelle === 'vols'             ? 'active' : '' ?>" href="vols.php">Mes vols</a>
     <?php endif; ?>
   </nav>
-
   <main class="main-content">

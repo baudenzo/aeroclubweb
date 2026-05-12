@@ -4,14 +4,20 @@ if (isset($_SESSION['id_membre'])) {
     header('Location: ' . (in_array($_SESSION['droits'], ['administrateur','consulteur']) ? 'dashboard_admin.php' : 'dashboard_membre.php'));
     exit;
 }
-$erreur = $_GET['erreur'] ?? '';
+$erreur  = $_GET['erreur']  ?? '';
+$minutes = (int)($_GET['minutes'] ?? 5);
 $messages = [
     'champs_vides'            => 'Veuillez remplir tous les champs.',
     'identifiants_incorrects' => 'Identifiant ou mot de passe incorrect.',
     'erreur_serveur'          => 'Une erreur serveur est survenue. Réessayez.',
     'session_expiree'         => 'Votre session a expiré. Reconnectez-vous.',
+    'compte_verrouille'       => 'Votre compte a été verrouillé suite à trop de tentatives échouées. Contactez un administrateur.',
 ];
-$msg = $messages[$erreur] ?? '';
+if ($erreur === 'compte_bloque') {
+    $msg = "Trop de tentatives échouées. Votre accès est suspendu pendant $minutes minute(s). Réessayez plus tard.";
+} else {
+    $msg = $messages[$erreur] ?? '';
+}
 ?>
 <!DOCTYPE html>
 <html lang="fr">
